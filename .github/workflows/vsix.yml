@@ -1,0 +1,83 @@
+name: VS Code extension
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+# Releases from main run one at a time, so two quick merges can't claim the same version.
+concurrency:
+  group: vsix-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  vsix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # On main, check out the branch tip rather than the triggering commit, so a
+      # queued run sees the version bump the previous run pushed.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Every merge into main is released. If the version in plugin.json has
+      # already been released, CI bumps the patch version and commits that back
+      # to main; if a PR bumped the version itself, that version is released as is.
+      # Pushing a v* tag by hand releases that tag without bumping anything.
+      - name: Work out the release version
+        id: release
+        if: github.event_name == 'push'
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git tag --points-at HEAD | grep -q '^v'; then
+            echo "::notice::main is already released as $(git tag --points-at HEAD | grep '^v' | head -1); nothing new to release."
+            exit 0
+          fi
+          version=$(node -p "require('./.claude-plugin/plugin.json').version")
+          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            version=$(node scripts/set-version.mjs patch)
+            echo "bumped=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build the .vsix
+        run: npm run vsix
+      - name: Upload the .vsix as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: waffleworks-vsix
+          path: dist/*.vsix
+
+      - name: Commit the version bump and tag main
+        if: steps.release.outputs.tag != '' && !startsWith(github.ref, 'refs/tags/')
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          BUMPED: ${{ steps.release.outputs.bumped }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ "$BUMPED" == "true" ]]; then
+            git commit -am "Release ${TAG#v} [skip ci]"
+          fi
+          git tag -a "$TAG" -m "waffleworks ${TAG#v}"
+          git push --atomic origin HEAD:main "refs/tags/$TAG"
+
+      - name: Publish the GitHub Release
+        if: steps.release.outputs.tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release.outputs.tag }}
+          name: waffleworks ${{ steps.release.outputs.tag }}
+          generate_release_notes: true
+          files: dist/*.vsix

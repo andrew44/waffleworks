@@ -1,0 +1,79 @@
+{
+  "title": "Order-to-Cash Transformation: Unlocking the Working-Capital Value Pool",
+  "client": "Northwind Distribution Ltd",
+  "date": "2 April 2027",
+  "accent": "1F3864",
+  "confidential": true,
+  "slides": [
+    {"type": "title", "title": "Unlocking a step-change in working-capital value by driving DSO to a 40-day north star",
+     "subtitle": "Order-to-Cash Transformation: strategic recommendations to align the Executive Team and drive decision velocity"},
+
+    {"type": "bullets", "title": "Fixing end-to-end invoice accuracy and collections can unlock a material value pool within two years",
+     "bullets": [
+       {"text": "Burning platform: a 13-day DSO headwind since 2025, with payment terms unchanged", "sub": ["Significant working capital trapped across the value chain"]},
+       {"text": "Our hypothesis-driven deep-dive triangulates three root causes behind 11 of the 13 extra days: invoice errors, dispute bandwidth, and an untargeted collections operating model"},
+       {"text": "We recommend a phased, three-wave transformation roadmap: £750k one-off investment and £150k a year run-rate"},
+       {"text": "Base case: DSO lands at 40 days by 2028, unlocking a genuine step-change in cash and bottom-line value"},
+       {"text": "Alignment ask today: approve the Wave 1 investment envelope and empower a single accountable programme owner"}
+     ],
+     "notes": "Lead with the value pool. The sponsor has already seen D1; this touchpoint is about driving alignment and decision velocity."},
+
+    {"type": "chart", "title": "The DSO headwind has ramped up 13 days in two years while payment-term guardrails stayed at 30 days",
+     "chart": {"type": "line", "categories": ["Q1 25", "Q2 25", "Q3 25", "Q4 25", "Q1 26", "Q2 26", "Q3 26", "Q4 26"],
+               "series": [{"name": "DSO (days)", "values": [38, 39, 41, 43, 45, 47, 49, 51]}], "number_format": "0"},
+     "takeaways": ["+13 days = significant working capital trapped in the value chain", "No customer-mix headwind or payment-term shift explains the root cause", "The burning platform is accelerating: +2 days a quarter, with no course-correction in sight"],
+     "source": "Northwind SAP S/4HANA AR ledger, Jan 2025 – Dec 2026"},
+
+    {"type": "chart", "title": "Three fixable root causes explain 11 of the 13 extra days, a clear set of value levers to unlock",
+     "chart": {"type": "bar", "categories": ["Invoice errors and disputes", "Slow dispute resolution", "Untargeted collections", "Customer mix", "Other / unexplained"],
+               "series": [{"name": "Days of DSO increase", "values": [5, 3, 3, 1, 1]}], "number_format": "0"},
+     "takeaways": ["Disputed invoices take 34 days longer to pay, a major friction point in the value chain", "Collectors spend 70% of bandwidth on the top 50 accounts rather than a data-driven, segmented playbook", "Customer mix is not the root cause, so the value levers sit within our control"],
+     "source": "D1 Current-state O2C diagnostic report; 160,000 invoices analysed"},
+
+    {"type": "table", "title": "Option B unlocks most of the value at a third of the investment, the best-in-class path to value realisation",
+     "columns": ["Option", "What it involves", "One-off cost", "DSO reached", "Value unlock"],
+     "rows": [
+       ["A. Collections only", "Segmented collections and dunning", "£250k", "46 days", "Moderate"],
+       ["B. Fix the process (recommended)", "Invoice validation, dispute triage, segmented collections, credit policy", "£750k", "40 days", "Highest"],
+       ["C. New O2C platform", "Option B plus a replacement AR system", "£2.4M", "38 days", "High, but slower payback"]
+     ],
+     "highlight_row": 1,
+     "source": "D3 Business case and financial model (Base scenario); options A and C from sensitivity analysis"},
+
+    {"type": "recommendation", "title": "We recommend aligning on Option B and mobilising Wave 1 invoice validation at pace from May",
+     "recommendation": "Approve a £750k, three-wave transformation to unlock invoice-accuracy excellence, streamline dispute triage, and operationalise data-driven collections",
+     "rationale": ["Targets the root causes behind 11 of 13 extra days, the highest-impact value levers", "Leverages the existing SAP digital backbone: no platform play required", "Quick wins land in Wave 1 (Q3 2027), building momentum and stakeholder buy-in"],
+     "impact": ["Step-change in DSO from 51 to 40 days by 2028", "Material working capital unlocked back onto the balance sheet", "Disputes cut from 14% to 5% of invoices, removing friction across the value chain", "An outsized return on the one-off investment, with payback in year 1"]},
+
+    {"type": "kpis", "title": "The base case unlocks an outsized return, with every scenario paying back in year 1",
+     "kpis": [
+       {"value": "40", "label": "DSO north star by 2028 (days)", "delta": "from 51 today"},
+       {"value": "5%", "label": "Disputed invoices, removing friction from the value chain", "delta": "from 14% today"},
+       {"value": "Year 1", "label": "Payback on the one-off investment in every scenario", "delta": "Low, Base, and High stress-tested"}
+     ],
+     "caption": "Low and High scenarios stress-test target DSO, roll-out velocity, and dispute cost. Net-net, even the Low case pays back in year 1, de-risking the investment. Full value sizing sits in the business case model.",
+     "source": "D3 Business case and financial model, Summary sheet"},
+
+    {"type": "timeline", "title": "A three-wave transformation roadmap over 12 months, with quick wins funding each next wave",
+     "phases": [
+       {"name": "Wave 1: Accuracy", "dates": "May – Aug 2027", "items": ["Operationalise invoice validation guardrails in SAP", "Streamline pricing master data as the single source of truth"]},
+       {"name": "Wave 2: Disputes", "dates": "Jul – Oct 2027", "items": ["Mobilise a cross-functional dispute triage tiger team", "Embed a 10-day resolution cadence and governance guardrails"]},
+       {"name": "Wave 3: Collections", "dates": "Sep 2027 – Apr 2028", "items": ["Roll out a data-driven, segmented collections playbook", "Embed a repeatable credit-limit review cadence"]}
+     ],
+     "source": "D4 Implementation roadmap"},
+
+    {"type": "bullets", "title": "Three alignment asks from the Executive Team today to unlock momentum at pace",
+     "bullets": [
+       "Approve the £750k transformation investment envelope (Wave 1: £300k unlocked now to drive quick wins)",
+       "Empower a single accountable programme owner reporting to the CFO to drive end-to-end governance",
+       "Align Sales and Finance on a shared DSO north star from FY2028, breaking down silos with cross-functional accountability"
+     ]},
+
+    {"type": "section", "title": "Appendix: Deep-Dive Artefacts", "subtitle": "Methodology, baseline assumptions, and scenario stress-testing"},
+
+    {"type": "two_column", "title": "Baseline assumptions underpinning the base-case value realisation",
+     "left": {"heading": "Business baseline landscape", "bullets": ["Revenue £270M in 2027, +4% a year top-line growth", "160,000 invoices a year flowing through the value chain", "Current DSO 51 days; dispute rate 14% as the as-is baseline"]},
+     "right": {"heading": "Transformation programme levers", "bullets": ["Value realisation ramps at 60% a year to 100%", "£750k one-off investment; £150k a year run-rate", "Cost of capital 7.5%; discount rate 9% for robust stress-testing"]},
+     "source": "D3 Business case and financial model, Inputs sheet"}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "_comment": "Shared engagement brief, built from the intake answers: documents_requested and overview (the user's brief, kept verbatim). Every document for this client is drafted from these facts. Update here first, then regenerate.",
+  "overview": "Northwind, a £270M UK and Ireland distributor, has seen DSO climb from 38 to 51 days. They want a 12-week engagement to find out why and plan how to get back to 40 days. Budget about £180k, starting January.",
+  "client": "Northwind Distribution Ltd",
+  "client_short": "Northwind",
+  "documents_requested": ["Scoping Document", "Consulting Proposal", "Statement of Work", "Executive Slide Deck", "Financial / Data Model", "Charter & Status Tracker"],
+  "client_legal": "Northwind Distribution Limited",
+  "supplier": "Example Advisory",
+  "supplier_legal": "Example Advisory LLP",
+  "sponsor": "Priya Shah, Chief Financial Officer",
+  "client_lead": "Tom Ellis, Head of Finance Operations",
+  "engagement_title": "Order-to-Cash Improvement Programme",
+  "problem": "Days sales outstanding (DSO) has risen from 38 to 51 days in two years, tying up significant working capital; invoice errors trigger 1 in 7 customer disputes.",
+  "core_question": "How can Northwind cut DSO to 40 days within 12 months without harming customer relationships?",
+  "objectives": [
+    {"objective": "Reduce DSO", "measure": "Days sales outstanding", "target": "51 → 40 days", "by": "Dec 2027"},
+    {"objective": "Improve invoice accuracy", "measure": "Invoices disputed", "target": "14% → 5%", "by": "Sep 2027"},
+    {"objective": "Release working capital", "measure": "Cash released", "target": "Step-change, sized in the business case", "by": "Dec 2027"}
+  ],
+  "phases": [
+    {"name": "Diagnose", "weeks": "1–4", "deliverables": ["Current-state O2C diagnostic report"]},
+    {"name": "Design", "weeks": "5–9", "deliverables": ["Future-state process design", "Business case and financial model"]},
+    {"name": "Plan", "weeks": "10–12", "deliverables": ["Implementation roadmap", "Executive recommendation deck"]}
+  ],
+  "start": "2027-01-11",
+  "end": "2027-04-02",
+  "fee": {"type": "Fixed fee", "total": 180000, "currency": "£", "expenses": "Capped at 5% of fees, billed at cost",
+          "schedule": [
+            {"milestone": "SOW signature", "pct": 30, "amount": 54000, "date": "2027-01-11"},
+            {"milestone": "Acceptance of diagnostic report", "pct": 30, "amount": 54000, "date": "2027-02-05"},
+            {"milestone": "Acceptance of final deliverables", "pct": 40, "amount": 72000, "date": "2027-04-02"}
+          ]},
+  "team": [
+    {"name": "Alex Morgan", "role": "Engagement Partner", "commitment": "1 day/week"},
+    {"name": "Sam Lee", "role": "Engagement Manager", "commitment": "Full time"},
+    {"name": "Jordan Patel", "role": "Senior Consultant, Finance Ops", "commitment": "Full time"},
+    {"name": "Casey Wong", "role": "Data Analyst", "commitment": "Weeks 1–9"}
+  ],
+  "assumptions": [
+    "12 months of invoice, payment, and dispute data available by week 1",
+    "Access to 15 finance and sales stakeholders for interviews",
+    "Single ERP instance (SAP S/4HANA); UK and Ireland entities only"
+  ]
+}
