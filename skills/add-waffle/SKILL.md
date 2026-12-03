@@ -1,6 +1,6 @@
 ---
 name: add-waffle
-description: Infect a piece of text or a whole document with as much buzzword-laden corporate jargon as it can possibly hold — circle back, loop in, double-click, boil the ocean, move the needle — while keeping the original meaning just about recognisable. The more cringe the better. Use when the user types /add-waffle, or asks to "add waffle", "wank it up", "jargonise", "corporatise", "make this sound like a management consultant wrote it", "make it more corporate" or "buzzword-ify" some text, an email, a message or a file.
+description: Infect a piece of text or a whole document with as much buzzword-laden corporate jargon as it can possibly hold — circle back, loop in, double-click, boil the ocean, move the needle — while keeping the original meaning just about recognisable. The more cringe the better. Use when the user types /add-waffle, or asks to "add waffle", "waffle it up", "jargonise", "corporatise", "make this sound like a management consultant wrote it", "make it more corporate" or "buzzword-ify" some text, an email, a message or a file.
 argument-hint: <text, or a path to a document>
 ---
 
@@ -12,14 +12,14 @@ Take a perfectly reasonable piece of text and infect it with corporate jargon un
 
 The input is the text the user typed after the skill name (`$ARGUMENTS` where your tool substitutes it). It is either:
 
-- **Inline text** — wank it up directly.
+- **Inline text** — waffle it up directly.
 - **A file path** (e.g. `notes.md`, `docs/plan.txt`) — read the file and wank up the whole thing. Preserve its format (Markdown headings, lists, tables, code blocks, front matter). Don't touch code inside code blocks, URLs, file paths or numbers that matter.
 - **Nothing** — if there's no argument, use the text or document the user most recently shared in the conversation. If there isn't one, ask in one short line for some text or a file and stop.
 
 ### Writing the result
 
 - For inline text: reply with the infected version.
-- For a file: write the result to a new file next to the original with `.wankified` before the extension (`plan.md` → `plan.wankified.md`) and show a short excerpt in chat. Only overwrite the original if the user explicitly asks.
+- For a file: write the result to a new file next to the original with `.waffled` before the extension (`plan.md` → `plan.waffled.md`) and show a short excerpt in chat. Only overwrite the original if the user explicitly asks.
 
 ## Intensity
 
