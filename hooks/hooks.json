@@ -1,0 +1,16 @@
+{
+  "description": "waffleworks: the synergy tax. After each reply, bills 10p per corporate buzzword and shows a running session total. Turn it off with WAFFLEWORKS_SYNERGY_TAX=off.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/synergy-tax.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
