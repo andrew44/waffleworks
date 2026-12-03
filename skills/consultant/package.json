@@ -1,0 +1,29 @@
+{
+  "name": "consultant-skill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builders for consulting documents: scoping, proposal, SOW (.docx), deck (.pptx), model and tracker (.xlsx)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build-doc": "tsx scripts/build-doc.ts",
+    "build-deck": "tsx scripts/build-deck.ts",
+    "build-model": "tsx scripts/build-model.ts",
+    "build-tracker": "tsx scripts/build-tracker.ts",
+    "check-model": "tsx scripts/check-model.ts",
+    "buzz-check": "tsx scripts/buzz-check.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "docx": "9.5.1",
+    "exceljs": "4.4.0",
+    "pptxgenjs": "4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "tsx": "4.20.3",
+    "typescript": "5.8.3"
+  }
+}

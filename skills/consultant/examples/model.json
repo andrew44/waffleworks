@@ -1,0 +1,68 @@
+{
+  "title": "Order-to-Cash Transformation: Value Realisation Engine",
+  "client": "Northwind Distribution Ltd",
+  "author": "Example Advisory",
+  "version": "v1",
+  "currency": "£",
+  "purpose": "A data-driven, single-source-of-truth business case that quantifies the working-capital value pool, run-rate savings, and NPV unlocked by driving DSO from 51 to a 40-day north star. Underpins deliverable D3 and the executive alignment deck, and lets stakeholders stress-test every value lever across Low, Base, and High scenarios.",
+  "how_to_use": [
+    "Pressure-test assumptions only on the Inputs sheet (yellow cells, blue font), which is the single source of truth for every value lever.",
+    "Pivot between scenarios using the selector in Inputs!C2; the Model and Summary dashboards update in real time.",
+    "Leverage the Summary sheet for a 30,000-foot view that benchmarks all scenarios side by side for stakeholder alignment.",
+    "Validate that the Checks sheet reads OK before socialising any insights, to de-risk decision-making."
+  ],
+  "periods": ["2027", "2028", "2029", "2030", "2031"],
+  "scenarios": ["Low", "Base", "High"],
+  "default_scenario": "Base",
+  "inputs": [
+    {"section": "Business baseline: the as-is landscape"},
+    {"name": "Annual revenue (2027)", "unit": "£", "format": "currency", "values": 270000000, "source": "FY2026 management accounts"},
+    {"name": "Revenue growth", "unit": "% p.a.", "format": "percent", "values": [0.02, 0.04, 0.06], "source": "Client 3-year plan"},
+    {"name": "Invoices per year", "unit": "#", "format": "integer", "values": 160000, "source": "SAP extract, 2026"},
+    {"section": "Value levers: future-state improvement drivers"},
+    {"name": "Current DSO", "unit": "days", "format": "number", "values": 51, "source": "SAP extract, 2026"},
+    {"name": "Target DSO", "unit": "days", "format": "number", "values": [44, 40, 37], "source": "Diagnostic (D1); benchmark peers 35–42"},
+    {"name": "Benefit ramp per year", "unit": "% of full", "format": "percent", "values": [0.4, 0.6, 0.8], "source": "Assumption: phased roll-out", "note": "Share of full value realisation landed each year as momentum ramps up to 100%"},
+    {"name": "Current dispute rate", "unit": "% invoices", "format": "percent", "values": 0.14, "source": "Dispute log, 2026"},
+    {"name": "Target dispute rate", "unit": "% invoices", "format": "percent", "values": [0.08, 0.05, 0.04], "source": "Future-state design (D2)"},
+    {"name": "Cost per dispute", "unit": "£", "format": "currency", "values": [55, 70, 85], "source": "Activity analysis: 2.1 hrs × loaded rate"},
+    {"section": "Finance guardrails and investment envelope"},
+    {"name": "Cost of capital", "unit": "% p.a.", "format": "percent", "values": 0.075, "source": "Group treasury: revolving credit facility rate"},
+    {"name": "Discount rate", "unit": "% p.a.", "format": "percent", "values": 0.09, "source": "Group WACC"},
+    {"name": "Implementation cost", "unit": "£", "format": "currency", "values": [900000, 750000, 650000], "source": "Roadmap estimate (D4)", "note": "One-off transformation investment envelope, incurred in 2027"},
+    {"name": "Annual running cost", "unit": "£", "format": "currency", "values": [180000, 150000, 130000], "source": "Roadmap estimate (D4)", "note": "Run-rate enablement: automation licences and 1 FTE credit analyst to embed new ways of working"}
+  ],
+  "lines": [
+    {"section": "Top-line volume and receivables baseline"},
+    {"name": "Revenue", "unit": "£", "format": "currency", "first": "[Annual revenue (2027)]", "formula": "{Revenue@prev}*(1+[Revenue growth])"},
+    {"name": "Benefit realisation", "unit": "%", "format": "percent", "formula": "MIN(1,{t}*[Benefit ramp per year])"},
+    {"name": "DSO achieved", "unit": "days", "format": "number", "formula": "[Current DSO]-([Current DSO]-[Target DSO])*{Benefit realisation}"},
+    {"name": "Receivables at current DSO", "unit": "£", "format": "currency", "formula": "{Revenue}*[Current DSO]/365"},
+    {"name": "Receivables at achieved DSO", "unit": "£", "format": "currency", "formula": "{Revenue}*{DSO achieved}/365"},
+    {"name": "Cash released (cumulative)", "unit": "£", "format": "currency", "bold": true, "formula": "{Receivables at current DSO}-{Receivables at achieved DSO}"},
+    {"section": "Value realisation: cash flow levers"},
+    {"name": "Cash released in year", "unit": "£", "format": "currency", "first": "{Cash released (cumulative)}", "formula": "{Cash released (cumulative)}-{Cash released (cumulative)@prev}"},
+    {"name": "Financing cost saving", "unit": "£", "format": "currency", "formula": "{Cash released (cumulative)}*[Cost of capital]"},
+    {"name": "Disputes avoided", "unit": "#", "format": "integer", "formula": "[Invoices per year]*([Current dispute rate]-[Target dispute rate])*{Benefit realisation}"},
+    {"name": "Dispute handling saving", "unit": "£", "format": "currency", "formula": "{Disputes avoided}*[Cost per dispute]"},
+    {"name": "Implementation cost", "unit": "£", "format": "currency", "first": "-[Implementation cost]", "formula": "0"},
+    {"name": "Running cost", "unit": "£", "format": "currency", "formula": "-[Annual running cost]"},
+    {"name": "Net cash flow", "unit": "£", "format": "currency", "bold": true, "formula": "{Cash released in year}+{Financing cost saving}+{Dispute handling saving}+{Implementation cost}+{Running cost}"},
+    {"name": "Cumulative net cash flow", "unit": "£", "format": "currency", "first": "{Net cash flow}", "formula": "{Cumulative net cash flow@prev}+{Net cash flow}"}
+  ],
+  "outputs": [
+    {"name": "DSO at end of horizon (days)", "formula": "{DSO achieved@last}", "format": "number"},
+    {"name": "Working capital released by 2031", "formula": "{Cash released (cumulative)@last}", "format": "currency"},
+    {"name": "Cash released in 2027", "formula": "{Cash released in year@2027}", "format": "currency"},
+    {"name": "Five-year net cash flow", "formula": "SUM({Net cash flow@all})", "format": "currency"},
+    {"name": "NPV of net cash flow", "formula": "NPV([Discount rate],{Net cash flow@all})", "format": "currency"},
+    {"name": "Return on one-off investment", "formula": "SUM({Net cash flow@all})/[Implementation cost]", "format": "multiple"}
+  ],
+  "summary_lines": ["Revenue", "DSO achieved", "Cash released (cumulative)", "Net cash flow", "Cumulative net cash flow"],
+  "checks": [
+    {"name": "Cash released is never negative", "formula": "MIN({Cash released (cumulative)@all})>=0"},
+    {"name": "DSO never falls below target", "formula": "MIN({DSO achieved@all})>=[Target DSO]-0.0001"},
+    {"name": "Benefit realisation between 0% and 100%", "formula": "AND(MIN({Benefit realisation@all})>=0,MAX({Benefit realisation@all})<=1)"},
+    {"name": "Cumulative cash flow ties to sum of net cash flow", "formula": "ABS({Cumulative net cash flow@last}-SUM({Net cash flow@all}))<1"}
+  ]
+}
