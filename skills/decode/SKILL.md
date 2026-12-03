@@ -1,6 +1,6 @@
 ---
 name: decode
-description: Translate corporate jargon back into plain English and say what it actually means for you. The reverse of add-wankery. Paste an all-hands email, a reorg announcement, a vague request from a VP, a performance review comment or a recruiter message and get the blunt version, the subtext and a "should I worry?" rating. Use when the user types /decode, or asks "what does this actually mean", "translate this into English", "de-jargon", "dewank", "read between the lines" or "is this bad news" about workplace text.
+description: Translate corporate jargon back into plain English and say what it actually means for you. The reverse of add-waffle. Paste an all-hands email, a reorg announcement, a vague request from a VP, a performance review comment or a recruiter message and get the blunt version, the subtext and a "should I worry?" rating. Use when the user types /decode, or asks "what does this actually mean", "translate this into English", "de-jargon", "dewank", "read between the lines" or "is this bad news" about workplace text.
 argument-hint: <text, or a path to a document>
 ---
 
@@ -107,7 +107,7 @@ two levels up.
   and "What to do", and suggest getting the details in writing or talking to
   HR, a union rep or (for anything legal) an employment adviser.
 - After the result, add one line: "Want a reply drafted? Try `/hr` for safe or
-  `/add-wankery` to answer in kind."
+  `/add-waffle` to answer in kind."
 
 ## Example
 

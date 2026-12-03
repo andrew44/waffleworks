@@ -125,7 +125,7 @@ then run this installer again. Using another Agent Skills agent? Add --skills-di
             say "Done. Restart your assistant to finish removing it."
         else
             say "Done. Restart Claude Code or Copilot CLI, then try:"
-            say "  /waffleworks:add-wankery we need to fix the login bug before Friday"
+            say "  /waffleworks:add-waffle we need to fix the login bug before Friday"
             node_hint
         fi
         return 0
@@ -191,7 +191,7 @@ then run this installer again. Using another Agent Skills agent? Add --skills-di
         say "Copied $n skills into $dir"
     done
     say ""
-    say "Done. Restart your assistant, then try: /add-wankery we need to fix the login bug before Friday"
+    say "Done. Restart your assistant, then try: /add-waffle we need to fix the login bug before Friday"
     node_hint
 }
 
