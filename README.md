@@ -83,8 +83,8 @@ In Copilot CLI, ask for it by name instead: `Use the /add-waffle skill on: we ne
 
 | You wrote | Skill | You get |
 | --- | --- | --- |
-| *don't be rubbish* | `hr` | Let's make sure we're bringing our best to this one. |
-| *who on earth approved this* | `hr` | Could someone walk me through how this was approved? I'd like to understand the reasoning. |
+| *don't be shit* | `hr` | Let's make sure we're bringing our best to this one. |
+| *who the hell approved this* | `hr` | Could someone walk me through how this was approved? I'd like to understand the reasoning. |
 | *I made coffee for the team this morning* | `linkedin` | I wasn't going to post this. But leadership isn't about titles. ☕ … I took full end-to-end ownership of our caffeine delivery pipeline. … #ServantLeadership #CoffeeIsStrategy #Humbled |
 | *coffee people courage* | `mission-statement` | **We fuel brave people with honest coffee, so they can meet tomorrow with courage.** |
 | *we need to fix the login bug* | `add-waffle` | Let's circle back and touch base on the low-hanging fruit in our authentication space so we can get our ducks in a row and move the needle before EOW. |
@@ -753,7 +753,7 @@ Prefer a normal extension, or can't turn on preview plugins? The skills also shi
 
 To build it yourself from a checkout, run `npm run vsix`. The file lands in `dist/`. Update by installing a newer `.vsix` over the top, and uninstall from the Extensions view like any other extension. Use either the extension or the plugin, not both, or every skill shows up twice.
 
-In Copilot Chat (agent mode), type `/` to see the skills. Plugin skills are prefixed with the plugin name, e.g. `/waffleworks:hr this is rubbish`. Copilot also loads them automatically when you ask for one of these things in plain language.
+In Copilot Chat (agent mode), type `/` to see the skills. Plugin skills are prefixed with the plugin name, e.g. `/waffleworks:hr this is shit`. Copilot also loads them automatically when you ask for one of these things in plain language.
 
 For a whole team, the `.claude/settings.json` shown under [Install for a whole team](#-claude-code) is read by VS Code too.
 
