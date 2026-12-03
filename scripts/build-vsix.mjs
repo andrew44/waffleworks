@@ -72,7 +72,7 @@ ${skills.length} corporate-speak Agent Skills for GitHub Copilot Chat. Say what 
 
 ## Use
 
-In Copilot Chat (agent mode), type \`/\` to see the skills, e.g. \`/hr this is shit\`. Copilot also loads them automatically when you ask for one of these things in plain language.
+In Copilot Chat (agent mode), type \`/\` to see the skills, e.g. \`/hr this is rubbish\`. Copilot also loads them automatically when you ask for one of these things in plain language.
 
 ## Skills
 
