@@ -1,10 +1,10 @@
 ---
-name: add-wankery
-description: Infect a piece of text or a whole document with as much buzzword-laden corporate jargon as it can possibly hold — circle back, loop in, double-click, boil the ocean, move the needle — while keeping the original meaning just about recognisable. The more cringe the better. Use when the user types /add-wankery, or asks to "add wankery", "wank it up", "jargonise", "corporatise", "make this sound like a management consultant wrote it", "make it more corporate" or "buzzword-ify" some text, an email, a message or a file.
+name: add-waffle
+description: Infect a piece of text or a whole document with as much buzzword-laden corporate jargon as it can possibly hold — circle back, loop in, double-click, boil the ocean, move the needle — while keeping the original meaning just about recognisable. The more cringe the better. Use when the user types /add-waffle, or asks to "add waffle", "wank it up", "jargonise", "corporatise", "make this sound like a management consultant wrote it", "make it more corporate" or "buzzword-ify" some text, an email, a message or a file.
 argument-hint: <text, or a path to a document>
 ---
 
-# Add Wankery
+# Add Waffle
 
 Take a perfectly reasonable piece of text and infect it with corporate jargon until it reads like it was written by a Head of Strategic Alignment who has just come back from an offsite. The joke is that the meaning survives — buried under seventeen layers of synergy.
 
@@ -160,7 +160,7 @@ Use variety. Don't repeat the same buzzword more than twice in a short text — 
 
 ## Example
 
-**Input:** `/add-wankery Hi all, the printer is broken again. I've asked IT to fix it. Use the one on the second floor until then.`
+**Input:** `/add-waffle Hi all, the printer is broken again. I've asked IT to fix it. Use the one on the second floor until then.`
 
 **Output (max):**
 

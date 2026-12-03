@@ -74,10 +74,10 @@ Or skip the settings: download `waffleworks-<version>.vsix` from [Releases](http
 Restart, then go ruin a perfectly good sentence:
 
 ```
-/waffleworks:add-wankery we need to fix the login bug before Friday
+/waffleworks:add-waffle we need to fix the login bug before Friday
 ```
 
-In Copilot CLI, ask for it by name instead: `Use the /add-wankery skill on: we need to fix the login bug before Friday`. Using another agent (Cursor, Codex, Gemini CLI…)? `npx skills add andrew44/waffleworks --skill '*'` (see [Plain skills](#-plain-skills)). More options, team installs and updates are under [Install](#-install).
+In Copilot CLI, ask for it by name instead: `Use the /add-waffle skill on: we need to fix the login bug before Friday`. Using another agent (Cursor, Codex, Gemini CLI…)? `npx skills add andrew44/waffleworks --skill '*'` (see [Plain skills](#-plain-skills)). More options, team installs and updates are under [Install](#-install).
 
 ## 🎯 Before & after
 
@@ -87,7 +87,7 @@ In Copilot CLI, ask for it by name instead: `Use the /add-wankery skill on: we n
 | *who the hell approved this* | `hr` | Could someone walk me through how this was approved? I'd like to understand the reasoning. |
 | *I made coffee for the team this morning* | `linkedin` | I wasn't going to post this. But leadership isn't about titles. ☕ … I took full end-to-end ownership of our caffeine delivery pipeline. … #ServantLeadership #CoffeeIsStrategy #Humbled |
 | *coffee people courage* | `mission-statement` | **We fuel brave people with honest coffee, so they can meet tomorrow with courage.** |
-| *we need to fix the login bug* | `add-wankery` | Let's circle back and touch base on the low-hanging fruit in our authentication space so we can get our ducks in a row and move the needle before EOW. |
+| *we need to fix the login bug* | `add-waffle` | Let's circle back and touch base on the low-hanging fruit in our authentication space so we can get our ducks in a row and move the needle before EOW. |
 | *it's Thursday, I have a cat and I rent* | `thursdayitus` | Morning! I'm WFH today, Luna's got her annual jabs at the vets late morning. Online all day as usual. |
 | *get me out of the work Christmas party (2 kids, UK)* | `thursdayitus` | Gutted, I can't make the Christmas do this year: it's the kids' school Christmas fair that night and I've been roped into running the tombola. Have a brilliant night! |
 | *what did I do yesterday?* | `standup` | **Yesterday:** Landed the CSV export fix (PR #412): got it through review and merged, so that pain point is officially actioned. **Blockers:** None, just opportunities. |
@@ -115,9 +115,9 @@ In Copilot CLI, ask for it by name instead: `Use the /add-wankery skill on: we n
 <tr>
 <td width="50%" valign="top">
 
-### 🦠 `add-wankery`
+### 🦠 `add-waffle`
 ```
-/waffleworks:add-wankery <text or file>
+/waffleworks:add-waffle <text or file>
 ```
 Infects text, or a whole document, with as much buzzword-laden corporate jargon as it can hold, keeping the meaning just about recognisable. Three intensities: `mild`, `spicy` and `max` (the default, obviously).
 
@@ -215,7 +215,7 @@ Reads your team chats (Teams, Slack), backlog (Jira, Linear, Azure DevOps, GitHu
 ```
 /waffleworks:decode <text or file>
 ```
-The antidote to `add-wankery`. Translates all-hands emails, reorg announcements and review comments back into plain English, line by line, with the subtext and a 🟢–🔴 *should you worry?* rating.
+The antidote to `add-waffle`. Translates all-hands emails, reorg announcements and review comments back into plain English, line by line, with the subtext and a 🟢–🔴 *should you worry?* rating.
 
 **When to reach for it:** the all-hands email used the word "journey" six times, there's a reorg announcement with no names in it, or your review says "opportunities for growth" and you'd like to know how worried to be.
 
@@ -814,7 +814,7 @@ Most of the skills are plain instructions and need nothing beyond Claude Code, C
 | `invoice` | Nothing | **Claude Code** with the synergy-tax hook on, and **Node.js 20+**, for an exact itemised bill from the hook's ledger | It audits the conversation itself and marks the bill as an estimate |
 | `workshop` | Nothing | A Google Calendar, Outlook or Microsoft 365 calendar connector or MCP server, to add the event directly (always after you confirm) | It saves an `.ics` file for you to open, plus text to paste into any calendar |
 
-Every other skill (`add-wankery`, `apology`, `backronym`, `business-case`, `commit`, `could-have-been-an-email`, `decode`, `farewell`, `great-question`, `hr`, `jira`, `job-ad`, `kudos`, `linkedin`, `mission-statement`, `offsite`, `okr`, `ooo`, `out-of-office`, `per-my-last-email`, `pip`, `pivot`, `postmortem`, `px`, `raci`, `reorg`, `reply-all`, `roadmap`, `self-review`, `thursdayitus`, `watermelon`) has no dependencies.
+Every other skill (`add-waffle`, `apology`, `backronym`, `business-case`, `commit`, `could-have-been-an-email`, `decode`, `farewell`, `great-question`, `hr`, `jira`, `job-ad`, `kudos`, `linkedin`, `mission-statement`, `offsite`, `okr`, `ooo`, `out-of-office`, `per-my-last-email`, `pip`, `pivot`, `postmortem`, `px`, `raci`, `reorg`, `reply-all`, `roadmap`, `self-review`, `thursdayitus`, `watermelon`) has no dependencies.
 
 <details>
 <summary><b>consultant: packages and versions</b></summary>
@@ -865,7 +865,7 @@ scripts/
 tests/               # npm test
 package.json         # test scripts only
 skills/
-  add-wankery/
+  add-waffle/
   apology/
   backronym/
   bingo/

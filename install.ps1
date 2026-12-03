@@ -146,7 +146,7 @@
             Write-Host 'Done. Restart your assistant to finish removing it.'
         } else {
             Write-Host 'Done. Restart Claude Code or Copilot CLI, then try:'
-            Write-Host '  /waffleworks:add-wankery we need to fix the login bug before Friday'
+            Write-Host '  /waffleworks:add-waffle we need to fix the login bug before Friday'
             Show-NodeHint
         }
         $global:LASTEXITCODE = 0
@@ -212,7 +212,7 @@
         Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
     }
     Write-Host ''
-    Write-Host 'Done. Restart your assistant, then try: /add-wankery we need to fix the login bug before Friday'
+    Write-Host 'Done. Restart your assistant, then try: /add-waffle we need to fix the login bug before Friday'
     Show-NodeHint
     $global:LASTEXITCODE = 0
 } catch {
