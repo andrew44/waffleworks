@@ -1,0 +1,68 @@
+{
+  "project": "Order-to-Cash Improvement Programme",
+  "client": "Northwind Distribution Ltd",
+  "start": "2027-01-11",
+  "end": "2027-04-02",
+  "charter": {
+    "sponsor": "Priya Shah, CFO",
+    "lead": "Sam Lee, Engagement Manager (Example Advisory)",
+    "client_lead": "Tom Ellis, Head of Finance Operations",
+    "budget": "£180,000 fixed fee + expenses capped at £9,000",
+    "purpose": "Unlock a step-change in working-capital value by driving a step-change in DSO from 51 to a 40-day north star, while protecting stakeholder alignment and customer relationships across the end-to-end value chain.",
+    "objectives": [
+      ["Reduce DSO", "Days sales outstanding", "51 → 40 days", "Dec 2027"],
+      ["Improve invoice accuracy", "Invoices disputed", "14% → 5%", "Sep 2027"],
+      ["Release working capital", "Cash released", "Step-change, sized in the business case", "Dec 2027"]
+    ],
+    "scope_in": ["End-to-end O2C deep-dive, future-state operating model design, value realisation business case, and transformation roadmap for UK and Ireland entities"],
+    "scope_out": ["Operationalising or implementing recommendations and system changes (parking lot)", "Entities outside the UK and Ireland swim lanes", "Software platform procurement and ecosystem selection", "Debt collection or direct customer touchpoints"],
+    "governance": ["Weekly status touchpoint every Friday for real-time visibility", "Steering Committee at each phase gate (5 Feb, 12 Mar, 2 Apr) to drive alignment and decision velocity", "Escalation path to de-risk delivery: EM → Client Lead → Partner → Sponsor"],
+    "assumptions": ["Data extracts unlocked by 13 Jan 2027 to enable the baseline deep-dive", "15 key stakeholders available for discovery touchpoints", "A single SAP S/4HANA instance as the single source of truth"],
+    "constraints": ["Fixed-fee envelope and end date as boundary conditions", "Quarter-end close constrains finance bandwidth in late March"]
+  },
+  "team": [
+    {"name": "Priya Shah", "org": "Northwind", "role": "Sponsor and executive champion", "responsibilities": "Final decision rights; accepts deliverables and drives executive alignment", "commitment": "SteerCos"},
+    {"name": "Tom Ellis", "org": "Northwind", "role": "Client Lead and single point of contact", "responsibilities": "Day-to-day touchpoint; unlocks data enablement and stakeholder access", "commitment": "1 day/week"},
+    {"name": "Alex Morgan", "org": "Example Advisory", "role": "Engagement Partner", "responsibilities": "Thought leadership, quality guardrails, and strategic relationship", "commitment": "1 day/week"},
+    {"name": "Sam Lee", "org": "Example Advisory", "role": "Engagement Manager", "responsibilities": "End-to-end delivery, governance cadence, and de-risking", "commitment": "Full time"},
+    {"name": "Jordan Patel", "org": "Example Advisory", "role": "Senior Consultant", "responsibilities": "Future-state operating model design and co-creation workshops", "commitment": "Full time"},
+    {"name": "Casey Wong", "org": "Example Advisory", "role": "Data Analyst", "responsibilities": "Data-driven deep-dives, actionable insights, and the value realisation model", "commitment": "Weeks 1–9"}
+  ],
+  "raci": {
+    "people": ["Priya Shah", "Tom Ellis", "Alex Morgan", "Sam Lee", "Jordan Patel", "Casey Wong"],
+    "rows": [
+      ["D1 Diagnostic report", "A", "C", "C", "R", "R", "R"],
+      ["D2 Future-state design", "A", "C", "C", "R", "R", "I"],
+      ["D3 Business case & model", "A", "C", "C", "R", "C", "R"],
+      ["D4 Implementation roadmap", "A", "C", "C", "R", "R", "I"],
+      ["D5 Executive deck", "A", "I", "R", "R", "C", "C"]
+    ]
+  },
+  "milestones": [
+    {"id": "M1", "name": "Kick-off and mobilisation", "phase": "Diagnose", "owner": "Sam Lee", "planned": "2027-01-11", "status": "Complete", "pct": 1},
+    {"id": "M2", "name": "Data enablement: extracts received", "phase": "Diagnose", "owner": "Tom Ellis", "planned": "2027-01-13", "forecast": "2027-01-15", "status": "Complete", "pct": 1, "notes": "Two-day slip absorbed with no impact on the critical path or delivery velocity"},
+    {"id": "D1", "name": "Current-state O2C diagnostic report", "phase": "Diagnose", "owner": "Sam Lee", "planned": "2027-02-05", "status": "In progress", "pct": 0.6},
+    {"id": "D2", "name": "Future-state process design", "phase": "Design", "owner": "Jordan Patel", "planned": "2027-03-12", "status": "Not started"},
+    {"id": "D3", "name": "Business case and financial model", "phase": "Design", "owner": "Casey Wong", "planned": "2027-03-12", "status": "Not started"},
+    {"id": "D4", "name": "Implementation roadmap", "phase": "Plan", "owner": "Sam Lee", "planned": "2027-04-02", "status": "Not started"},
+    {"id": "D5", "name": "Executive recommendation deck", "phase": "Plan", "owner": "Alex Morgan", "planned": "2027-04-02", "status": "Not started"}
+  ],
+  "raid": [
+    {"type": "Risk", "id": "R1", "description": "Ireland dispute log gaps undermine the single source of truth and weaken the root-cause deep-dive", "owner": "Tom Ellis", "likelihood": 4, "impact": 3, "mitigation": "Triangulate via a manual deep-dive sample of 200 Irish disputes in week 3 to de-risk the baseline", "due": "2027-01-29", "status": "Open", "raised": "2027-01-15"},
+    {"type": "Risk", "id": "R2", "description": "Sales directors push back on credit-limit guardrails, eroding stakeholder buy-in", "owner": "Alex Morgan", "likelihood": 3, "impact": 5, "mitigation": "Co-create credit policy with the Sales VP in workshop 2 and socialise customer-level insights to drive alignment", "due": "2027-02-19", "status": "Open", "raised": "2027-01-11"},
+    {"type": "Risk", "id": "R3", "description": "Quarter-end close constrains finance bandwidth in late March, slowing delivery velocity", "owner": "Sam Lee", "likelihood": 4, "impact": 2, "mitigation": "Front-load roadmap touchpoints to 15–19 March to protect momentum", "due": "2027-03-01", "status": "Monitoring", "raised": "2027-01-11"},
+    {"type": "Assumption", "id": "A1", "description": "A single SAP S/4HANA instance is the single source of truth and digital backbone for all in-scope data", "owner": "Tom Ellis", "status": "Closed", "raised": "2027-01-11", "mitigation": "Validated and aligned with IT on 14 Jan, so the digital backbone is confirmed"},
+    {"type": "Dependency", "id": "Dp1", "description": "Treasury to align on and baseline the cost of capital that underpins the value realisation business case", "owner": "Priya Shah", "due": "2027-02-26", "status": "Open", "raised": "2027-01-20"}
+  ],
+  "weekly": [
+    {"week": "2027-01-15", "overall": "Green", "scope": "Green", "schedule": "Green", "budget": "Green", "headline": "Tiger team mobilised at pace; data enablement landed two days late but the deep-dive is on track", "done": ["Kick-off touchpoint landed with 14 key stakeholders aligned", "Data extracts unlocked and validated (98% complete) as the single source of truth"], "next": ["Discovery touchpoints 1–8 to surface pain points", "First-cut DSO waterfall to triangulate root causes"], "blockers": "", "decisions": ""},
+    {"week": "2027-01-22", "overall": "Amber", "scope": "Green", "schedule": "Amber", "budget": "Green", "headline": "Ireland dispute data gap creates a headwind for the root-cause deep-dive; mitigation in flight", "done": ["Discovery touchpoints 1–9 landed, surfacing actionable insights", "DSO waterfall draft: 7 of 13 extra days triangulated to root causes"], "next": ["Manual deep-dive sample of Irish disputes to de-risk the baseline", "Discovery touchpoints 10–15 to complete the stakeholder landscape"], "blockers": "Ireland dispute log gaps undermine the single source of truth (R1)", "decisions": "Align on the manual sample approach to unblock the deep-dive (Tom Ellis)"}
+  ],
+  "actions": [
+    {"id": "A1", "action": "Unlock a single point of contact in the Ireland AR team to enable the deep-dive", "owner": "Tom Ellis", "raised": "2027-01-22", "due": "2027-01-26", "status": "Open"},
+    {"id": "A2", "action": "Lock in Sales VP bandwidth for co-creation workshop 2 to drive stakeholder buy-in", "owner": "Sam Lee", "raised": "2027-01-22", "due": "2027-02-01", "status": "In progress"}
+  ],
+  "decisions": [
+    {"id": "D1", "date": "2027-01-15", "decision": "Align on the 2026 calendar year as the as-is baseline period", "by": "Priya Shah", "rationale": "Aligns with audited accounts as the single source of truth"}
+  ]
+}

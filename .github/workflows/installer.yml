@@ -1,0 +1,131 @@
+name: Installer
+
+# Runs the real one-line installers, exactly as a user would, on macOS, Linux and Windows
+# (Windows PowerShell 5.1 and PowerShell 7), against stand-in `claude` and `copilot` commands that
+# record what they're asked to do. Then once more against the real Claude Code CLI.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  RAW: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+  WAFFLEWORKS_REPO: ${{ github.repository }}
+  WAFFLEWORKS_REF: ${{ github.sha }}
+
+jobs:
+  unix:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - name: Stand-ins for the claude and copilot CLIs
+        run: |
+          mkdir -p "$RUNNER_TEMP/fakebin"
+          for cli in claude copilot; do
+            printf '#!/bin/sh\necho "%s $*" >> "%s/calls.log"\n' "$cli" "$RUNNER_TEMP" > "$RUNNER_TEMP/fakebin/$cli"
+            chmod +x "$RUNNER_TEMP/fakebin/$cli"
+          done
+          echo "$RUNNER_TEMP/fakebin" >> "$GITHUB_PATH"
+      - name: The one-liner from the README
+        run: curl -fsSL "$RAW/install.sh" | sh
+      - name: Check the plugin install
+        run: |
+          cat "$RUNNER_TEMP/calls.log"
+          grep -qx "claude plugin marketplace add $WAFFLEWORKS_REPO#$WAFFLEWORKS_REF" "$RUNNER_TEMP/calls.log"
+          grep -qx "claude plugin install waffleworks@waffleworks" "$RUNNER_TEMP/calls.log"
+          grep -qx "copilot plugin install waffleworks" "$RUNNER_TEMP/calls.log"
+      - name: Plain skills (downloads the tarball), twice, then uninstall
+        run: |
+          curl -fsSL "$RAW/install.sh" | sh -s -- --skills
+          curl -fsSL "$RAW/install.sh" | sh -s -- --skills
+          test "$(ls ~/.claude/skills | wc -l | tr -d " ")" -eq 36
+          test -f ~/.copilot/skills/hr/SKILL.md
+          curl -fsSL "$RAW/install.sh" | sh -s -- --skills --uninstall
+          test -z "$(ls ~/.claude/skills)"
+
+  windows:
+    name: windows · ${{ matrix.shell }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]          # Windows PowerShell 5.1 and PowerShell 7
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - name: Stand-ins for the claude and copilot CLIs (.cmd, like the npm installs)
+        run: |
+          $fake = Join-Path $env:RUNNER_TEMP 'fakebin'
+          New-Item -ItemType Directory -Path $fake -Force | Out-Null
+          foreach ($cli in 'claude', 'copilot') {
+            Set-Content -Path (Join-Path $fake "$cli.cmd") -Encoding ASCII -Value "@echo $cli %* >> `"$env:RUNNER_TEMP\calls.log`""
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value $fake
+      - name: The one-liner from the README
+        run: |
+          irm "$env:RAW/install.ps1" | iex
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Check the plugin install
+        run: |
+          $log = Get-Content "$env:RUNNER_TEMP\calls.log" | ForEach-Object { $_.Trim() }
+          $log
+          foreach ($want in "claude plugin marketplace add $env:WAFFLEWORKS_REPO#$env:WAFFLEWORKS_REF",
+                            'claude plugin install waffleworks@waffleworks',
+                            'copilot plugin install waffleworks') {
+            if ($log -notcontains $want) { Write-Host "missing: $want"; exit 1 }
+          }
+      - name: Plain skills (downloads the zip), twice, then uninstall
+        run: |
+          $env:WAFFLEWORKS_ARGS = '--skills'
+          irm "$env:RAW/install.ps1" | iex
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          irm "$env:RAW/install.ps1" | iex
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if ((Get-ChildItem "$HOME\.claude\skills" -Directory).Count -ne 36) { exit 1 }
+          if (-not (Test-Path "$HOME\.copilot\skills\hr\SKILL.md")) { exit 1 }
+          $env:WAFFLEWORKS_ARGS = '--skills --uninstall'
+          irm "$env:RAW/install.ps1" | iex
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (Get-ChildItem "$HOME\.claude\skills") { exit 1 }
+      - name: A bad option stops with a message, not a stack trace
+        run: |
+          $env:WAFFLEWORKS_ARGS = '--bogus'
+          irm "$env:RAW/install.ps1" | iex
+          if ($LASTEXITCODE -ne 1) { exit 1 }
+          exit 0
+
+  real-claude-code:
+    # Informational: the installer against the real Claude Code CLI (no login needed for plugins).
+    name: real Claude Code · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      # A marketplace source takes a branch or tag, not a commit.
+      WAFFLEWORKS_REF: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Install (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL "$RAW/install.sh" | sh
+          claude plugin list | grep -i waffleworks
+      - name: Install (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          irm "$env:RAW/install.ps1" | iex
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (-not ((claude plugin list) -match 'waffleworks')) { exit 1 }
