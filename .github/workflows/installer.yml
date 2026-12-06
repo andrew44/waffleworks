@@ -43,7 +43,7 @@ jobs:
         run: |
           curl -fsSL "$RAW/install.sh" | sh -s -- --skills
           curl -fsSL "$RAW/install.sh" | sh -s -- --skills
-          test "$(ls ~/.claude/skills | wc -l | tr -d " ")" -eq 36
+          test "$(ls ~/.claude/skills | wc -l | tr -d " ")" -eq 44
           test -f ~/.copilot/skills/hr/SKILL.md
           curl -fsSL "$RAW/install.sh" | sh -s -- --skills --uninstall
           test -z "$(ls ~/.claude/skills)"
@@ -87,7 +87,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit 1 }
           irm "$env:RAW/install.ps1" | iex
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          if ((Get-ChildItem "$HOME\.claude\skills" -Directory).Count -ne 36) { exit 1 }
+          if ((Get-ChildItem "$HOME\.claude\skills" -Directory).Count -ne 44) { exit 1 }
           if (-not (Test-Path "$HOME\.copilot\skills\hr\SKILL.md")) { exit 1 }
           $env:WAFFLEWORKS_ARGS = '--skills --uninstall'
           irm "$env:RAW/install.ps1" | iex

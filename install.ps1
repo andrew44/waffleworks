@@ -88,8 +88,9 @@
         }
         if (-not $ok) {
             Write-Host ''
-            Write-Host "Note: consultant and bingo need Node.js 20 or newer to build their files (the other"
-            Write-Host "skills don't). Get it from https://nodejs.org whenever you want them."
+            Write-Host "Note: consultant, bingo, meeting-cost, two-by-two and waffle-index need Node.js 20 or"
+            Write-Host "newer for their scripts (the other skills don't). Get it from https://nodejs.org whenever"
+            Write-Host "you want them."
         }
     }
 

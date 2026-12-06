@@ -1,0 +1,23 @@
+{
+  "title": "Where should we go for lunch?",
+  "subtitle": "Strategic midday nutrition options: prioritisation framework, Q4",
+  "x": { "label": "Ease of execution", "low": "Hard", "high": "Easy" },
+  "y": { "label": "Strategic value", "low": "Low", "high": "High" },
+  "quadrants": {
+    "topLeft": "Big bets",
+    "topRight": "Quick wins",
+    "bottomLeft": "Money pits",
+    "bottomRight": "Fill-ins"
+  },
+  "highlight": "topRight",
+  "items": [
+    { "label": "Café next door", "x": 9, "y": 7 },
+    { "label": "Ramen place across town", "x": 2, "y": 9 },
+    { "label": "Meal deal", "x": 9.5, "y": 2 },
+    { "label": "Canteen", "x": 8, "y": 4 },
+    { "label": "Team lunch at the new tapas bar", "x": 3, "y": 8 },
+    { "label": "Leftovers from the offsite", "x": 6, "y": 1.5 },
+    { "label": "Skip lunch (back-to-backs)", "x": 1, "y": 1 }
+  ],
+  "source": "Source: cross-functional lunch working group (n = 4)."
+}

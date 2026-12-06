@@ -72,8 +72,9 @@ main() {
             return 0
         fi
         say ""
-        say "Note: consultant and bingo need Node.js 20 or newer to build their files (the other"
-        say "skills don't). Get it from https://nodejs.org whenever you want them."
+        say "Note: consultant, bingo, meeting-cost, two-by-two and waffle-index need Node.js 20 or"
+        say "newer for their scripts (the other skills don't). Get it from https://nodejs.org whenever"
+        say "you want them."
     }
 
     # ---------------------------------------------------------------- plugin

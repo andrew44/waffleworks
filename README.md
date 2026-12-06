@@ -6,22 +6,20 @@
   <a href="https://github.com/andrew44/waffleworks/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/andrew44/waffleworks/actions/workflows/test.yml/badge.svg"></a>
   <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-ff7ab6">
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-7ad7ff"></a>
-  <img alt="Skills: 36" src="https://img.shields.io/badge/skills-36-ffd84d">
+  <img alt="Skills: 44" src="https://img.shields.io/badge/skills-44-ffd84d">
   <img alt="Synergy: maximum" src="https://img.shields.io/badge/synergy-maximum-5dff9c">
   <img alt="Plain English: deprecated" src="https://img.shields.io/badge/plain%20english-deprecated-red">
 </p>
 
 <p align="center">
-  <b>Thirty-six corporate-speak skills for <a href="#-claude-code">Claude Code</a>, <a href="#-github-copilot-cli">GitHub Copilot CLI</a> and <a href="#-vs-code-github-copilot">VS Code</a>.</b><br>
+  <b>Forty-four corporate-speak skills for <a href="#-claude-code">Claude Code</a>, <a href="#-github-copilot-cli">GitHub Copilot CLI</a> and <a href="#-vs-code-github-copilot">VS Code</a>.</b><br>
   Say what you mean. Then let us make it mean nothing, beautifully.
-</p>
-Say what you mean. Then let us make it mean nothing, beautifully.
 </p>
 
 <p align="center">
   Rewrite rude emails so HR stays out of it, turn a red status amber, decode the all-hands (then dodge its Q&A), invent excuses to skip the office,<br>
-  write the standup, the self-review and the LinkedIn humblebrag, get a monitor approved with a seven-section business case,<br>
-  and produce real proposals, decks and models full of jargon. Then receive an itemised invoice for every buzzword used.
+  write the standup, the self-review and the LinkedIn humblebrag, get a monitor approved with a seven-section business case, put lunch on a 2x2,<br>
+  print a till receipt for the weekly sync, and produce real proposals, decks and models full of jargon. Then receive an itemised invoice for every buzzword used.
 </p>
 
 <p align="center">
@@ -103,6 +101,14 @@ In Copilot CLI, ask for it by name instead: `Use the /add-waffle skill on: we ne
 | *a second monitor, about £180* | `business-case` | **Business Case: Visual Productivity Uplift Initiative (VPUI) v0.7.** Four options appraised, a risk register and a payback period. **What you're actually asking for:** a monitor. |
 | *Priya fixed the printer* | `kudos` | 🎉🙌 **HUGE shout-out to Priya**, who turned a paper-jam crisis into a moment of operational excellence. **Own It** 💪 · **One Team** 🤝 #PrinterHero. **Side effects:** Priya now owns every printer, forever. |
 | *product team of 8, one day* | `offsite` | **🔥 IGNITE: Reimagining Us.** Icebreakers, a spaghetti-tower challenge, blue-sky ideation and dot voting, ending in an action log owned by *Everyone*, due *ASAP*. |
+| *45-minute launch sync, argued about the date, didn't decide* | `minutes` | **3.1 Go-to-market timing optionality.** A rich discussion took place. Both perspectives were valued. **Outcome:** NOTED. … **What was actually decided:** Nothing. You're meeting again next week. |
+| *scope changed twice, staging was down for two days* | `retro` | **Dot vote:** **Communication** ●●●●●●●. **Actions:** Improve communication (Team, Ongoing, ♻️ Sprint 13). **Recycling rate:** 67%. **The one action that would help:** put staging on the on-call rota. |
+| *weekly hour, a VP, 2 directors and 9 others* | `meeting-cost` | `TOTAL, THIS MEETING £1,112.08` · `Weekly, 46 a year £51,156` · `Cost per decision: undefined`. *A year of this is 14,209 flat whites.* |
+| *where should we go for lunch?* | `two-by-two` | A slide-ready 2x2 of *Strategic value* against *Ease of execution*, with the café next door alone in **Quick wins**. **How the axes were chosen:** So the café would win. |
+| *SSO? (it's planned for Q3)* | `rfp` | ✅ **Compliant (roadmap).** Enterprise identity federation is a strategic pillar of our product vision. **Compliance claimed:** 100%. **Actual:** 33%. |
+| *our helpdesk sorts tickets by due date* | `ai-wash` | **Introducing Agentic Triage Brain.** *Tickets, autonomously.* An autonomous agent that reasons over every ticket in your queue. **Actual AI content:** `░░░░░░░░░░ 0%` |
+| *five weeks late, the answer's yes, I forgot* | `sorry-for-the-delay` | 🟠 **Buried.** Hi Priya, circling back on this. Is sharing the Q3 deck still a priority for your team? If so, yes… **What you're really saying:** I forgot. |
+| *"Going forward, we will leverage our best-in-class synergies…"* | `waffle-index` | **Waffle Index: 25.8** `██████████` **Pure waffle**, written like a Thought Leader (LinkedIn verified). leverage → use · going forward → from now on · synergy → working together |
 | *what do I owe?* | `invoice` | **🧾 INVOICE SYN-4F2A9C** · leverage ×9 … 90p · Subtotal £3.70 · VAT @ 20% 74p · **Total due £4.44**. Rank: Director of Alignment, 13 buzzwords from VP. |
 | *moving everyone onto the new HR system* | `backronym` | **PHOENIX**: People Harmonisation & Onboarding Enablement for a Next-gen Integrated eXperience. |
 | *block Friday afternoon, pub with Sam and Jo* | `workshop` | **Fri 3pm–5pm: Cross-Functional Dependency Mapping (Working Session).** Agenda includes a 10-minute break, which is when you leave. Saved as `workshop-2026-11-27.ics`. |
@@ -523,6 +529,102 @@ Plans the away day: a theme with a verb in it, icebreakers that overrun, a spagh
 <tr>
 <td valign="top">
 
+### 🗒️ `minutes`
+```
+/waffleworks:minutes [real] <notes, transcript or what happened>
+```
+Writes up the meeting as formal minutes in which everything was *noted*, nothing was decided, every action is owned by *All* and due *ASAP*, and the parking lot is longer than the agenda. Then says what was actually decided and the decisions per hour. `real` writes minutes of decisions, owners and dates.
+
+**When to reach for it:** you drew the short straw on note-taking, the steerco needs a record, or you'd like proof the weekly sync has decided nothing since March.
+
+</td>
+<td valign="top">
+
+### 🔁 `retro`
+```
+/waffleworks:retro [real] [sailboat|starfish|4ls|…] <the sprint>
+```
+Runs the sprint retrospective most teams have: an icebreaker, a sailboat or starfish board of sticky notes, a dot vote that *Communication* always wins, and three actions recycled from last sprint, owned by *Team*. Then names what actually went wrong and the one action that would help. `real` writes a retro with specific, owned actions.
+
+**When to reach for it:** it's the last afternoon of the sprint, the board is empty, or "improve communication" is about to be an action for the fourth time.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### ✅ `rfp`
+```
+/waffleworks:rfp [decode|real] <requirements, and what's true>
+```
+Answers an RFP, tender or security questionnaire the vendor way: a compliance matrix where everything is *Fully compliant* (via configuration, a partner, the roadmap or chargeable development), then shows compliance claimed against actual. `decode` reads a vendor's response as the buyer, with questions for the demo and terms for the contract. `real` writes an honest Yes / Partial / No response. Certifications and legal compliance are never spun.
+
+**When to reach for it:** a 300-row tender is due Friday, or a supplier says they're "compliant via low-code configuration" and you'd like to know what that means.
+
+</td>
+<td valign="top">
+
+### 🤖 `ai-wash`
+```
+/waffleworks:ai-wash [real] <the product or feature>
+```
+Relaunches any feature as agentic, AI-native and autonomous: a new name, a launch post with a CEO quote about an inflection point, every if-statement retold as a reasoning engine, and a 40% AI tier. Then measures the **actual AI content** and says what it really does. `real` writes honest copy about where AI is (and isn't) used.
+
+**When to reach for it:** the board wants an AI story by Thursday, a vendor just called their search box "agentic", or you need to know how much AI is in the AI.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🐌 `sorry-for-the-delay`
+```
+/waffleworks:sorry-for-the-delay [real] <how late, what about>
+```
+The reverse of `per-my-last-email`: replies to the email you ignored, from 🟢 *Fashionably late* to ⚫ *Geological*. Three versions (the classic, the pivot that makes the delay their problem, and the bold one that pretends it's same-day), then an excuse audit. Vague-true excuses only: no invented illnesses or outages. `real` writes a short, honest reply.
+
+**When to reach for it:** it's been sitting there, bold, for three weeks, and every day makes it harder to answer.
+
+</td>
+<td valign="top">
+
+### 💸 `meeting-cost`
+```
+/waffleworks:meeting-cost [week] <the invite, or who, how long, how often>
+```
+Prints a till receipt for a meeting: every attendee costed by grade (assumed rates, never payroll) for the meeting, the prep and the time it takes to refocus, annualised if it recurs, with the email that could have replaced it and the flat whites it could have bought. Then costs the cheapest fix. `week` costs your week from a connected calendar, read only.
+
+**When to reach for it:** the weekly sync has twelve people and no decisions, or you need a number for "this could have been an email".
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 📐 `two-by-two`
+```
+/waffleworks:two-by-two [real] <the decision, options or backlog>
+```
+Turns any decision into a consultant's 2x2: two strategic-sounding axes, four named quadrants, every option plotted, and a *so what* for the exec summary. Draws a slide-ready SVG and a text version for chat. Then says what the matrix actually says and how the axes were chosen. `real` builds an honest impact-versus-effort matrix with a reason for every score.
+
+**When to reach for it:** the team can't pick a lunch spot, the backlog needs to look like a strategy, or a decision needs a framework so nobody has to own it.
+
+</td>
+<td valign="top">
+
+### 🧇 `waffle-index`
+```
+/waffleworks:waffle-index [compare|ci] <text or files>
+```
+Scores writing on the **Waffle Index**: buzzwords per 100 words, with hedges and passive voice at half weight, plus a fog index, a plain-English swap for every buzzword and the sentence to fix first. `compare` scores a before and after. `ci` sets up a check that fails the build when your docs get too waffly.
+
+**When to reach for it:** you want to know how corporate an email really is, whether `/decode` helped, or how to keep "synergy" out of your README for good.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
 ### 🧾 `invoice`
 ```
 /waffleworks:invoice
@@ -615,13 +717,13 @@ On macOS / Linux, add options after `sh -s --`, e.g. `curl -fsSL …/install.sh 
 
 To install from a fork, branch or tag, set `WAFFLEWORKS_REPO=your-org/waffleworks` or `WAFFLEWORKS_REF=<branch>`. To install from a local checkout, set `WAFFLEWORKS_SRC=./waffleworks`.
 
-The installer doesn't install Node.js. Only `consultant` and `bingo` need it (see [Dependencies](#-dependencies)); it tells you if yours is missing or too old.
+The installer doesn't install Node.js. Only `consultant`, `bingo`, `meeting-cost`, `two-by-two` and `waffle-index` use it (see [Dependencies](#-dependencies)); it tells you if yours is missing or too old.
 
 </details>
 
 ### 🟠 Claude Code
 
-You need [Claude Code](https://code.claude.com) with plugin support. Most skills need nothing else; `consultant` and `bingo` need Node.js 20 or later for their file builders (see [Dependencies](#-dependencies)).
+You need [Claude Code](https://code.claude.com) with plugin support. Most skills need nothing else; `consultant`, `bingo`, `meeting-cost`, `two-by-two` and `waffle-index` use Node.js 20 or later for their scripts (see [Dependencies](#-dependencies)).
 
 **1. Add the marketplace.** This repository is its own plugin marketplace. Inside Claude Code, run:
 
@@ -645,7 +747,7 @@ To try an unmerged branch, add `#<branch>` to the end, e.g. `andrew44/wafflework
 
 Or from your shell: `claude plugin install waffleworks@waffleworks`. You can also run `/plugin` on its own and pick **waffleworks** from the menu. Restart Claude Code (or start a new session) afterwards.
 
-**3. Check it worked.** Type `/waffleworks:` and the thirty-six skills should be listed, or run `claude plugin details waffleworks@waffleworks`, which should report `Skills (36)`.
+**3. Check it worked.** Type `/waffleworks:` and the forty-four skills should be listed, or run `claude plugin details waffleworks@waffleworks`, which should report `Skills (44)`.
 
 <details>
 <summary><b>Install for a whole team</b></summary>
@@ -777,7 +879,7 @@ npx skills add andrew44/waffleworks --skill '*' -g -a claude-code -a github-copi
 
 | Flag | What it does |
 | --- | --- |
-| `--skill '*'` | All thirty-six skills. Keep them together: `px` reads `../hr/SKILL.md` and `out-of-office` reads `../ooo/SKILL.md` |
+| `--skill '*'` | All forty-four skills. Keep them together: `px` reads `../hr/SKILL.md` and `out-of-office` reads `../ooo/SKILL.md` |
 | `-g` | Install for you, in every project (otherwise just this project) |
 | `-a <agent>` | Which agents, e.g. `claude-code`, `github-copilot`, `cursor`, `codex`, `gemini-cli`. `-a '*'` for every one it supports |
 | `--copy` | Copy the files instead of symlinking them |
@@ -800,7 +902,7 @@ mkdir -p ~/.copilot/skills
 cp -R waffleworks/skills/* ~/.copilot/skills/
 ```
 
-Copy all thirty-six folders: `px` reads `../hr/SKILL.md` and `out-of-office` reads `../ooo/SKILL.md`. Skills installed this way have no `waffleworks:` prefix, e.g. `/hr`.
+Copy all forty-four folders: `px` reads `../hr/SKILL.md` and `out-of-office` reads `../ooo/SKILL.md`. Skills installed this way have no `waffleworks:` prefix, e.g. `/hr`.
 
 ## 🧩 Dependencies
 
@@ -813,8 +915,11 @@ Most of the skills are plain instructions and need nothing beyond Claude Code, C
 | `standup` | Read access to at least one of: the local git repo, the `gh` CLI or a GitHub connector, a Teams or Slack connector, or a Jira, Linear, Azure DevOps, Asana, Trello or Shortcut connector | A calendar connector, for context | It asks you to paste your notes, commits or tickets instead |
 | `invoice` | Nothing | **Claude Code** with the synergy-tax hook on, and **Node.js 20+**, for an exact itemised bill from the hook's ledger | It audits the conversation itself and marks the bill as an estimate |
 | `workshop` | Nothing | A Google Calendar, Outlook or Microsoft 365 calendar connector or MCP server, to add the event directly (always after you confirm) | It saves an `.ics` file for you to open, plus text to paste into any calendar |
+| `waffle-index` | Nothing | **Node.js 20+** (no npm packages), for an exact, repeatable score | It estimates the score itself and marks it as an estimate |
+| `meeting-cost` | Nothing | **Node.js 20+** (no npm packages), for an exact receipt; a calendar connector, for `week` mode (read only) | It works the receipt out itself and marks it as an estimate; without a calendar, `week` asks you to paste your week |
+| `two-by-two` | Nothing | **Node.js 20+** (no npm packages), for the SVG; a browser to open it | It draws the text version itself, without the SVG |
 
-Every other skill (`add-waffle`, `apology`, `backronym`, `business-case`, `commit`, `could-have-been-an-email`, `decode`, `farewell`, `great-question`, `hr`, `jira`, `job-ad`, `kudos`, `linkedin`, `mission-statement`, `offsite`, `okr`, `ooo`, `out-of-office`, `per-my-last-email`, `pip`, `pivot`, `postmortem`, `px`, `raci`, `reorg`, `reply-all`, `roadmap`, `self-review`, `thursdayitus`, `watermelon`) has no dependencies.
+Every other skill (`add-waffle`, `ai-wash`, `apology`, `backronym`, `business-case`, `commit`, `could-have-been-an-email`, `decode`, `farewell`, `great-question`, `hr`, `jira`, `job-ad`, `kudos`, `linkedin`, `minutes`, `mission-statement`, `offsite`, `okr`, `ooo`, `out-of-office`, `per-my-last-email`, `pip`, `pivot`, `postmortem`, `px`, `raci`, `reorg`, `reply-all`, `retro`, `rfp`, `roadmap`, `self-review`, `sorry-for-the-delay`, `thursdayitus`, `watermelon`) has no dependencies.
 
 <details>
 <summary><b>consultant: packages and versions</b></summary>
@@ -866,6 +971,7 @@ tests/               # npm test
 package.json         # test scripts only
 skills/
   add-waffle/
+  ai-wash/
   apology/
   backronym/
   bingo/
@@ -882,6 +988,8 @@ skills/
   job-ad/
   kudos/
   linkedin/
+  meeting-cost/
+  minutes/
   mission-statement/
   offsite/
   okr/
@@ -895,10 +1003,15 @@ skills/
   raci/
   reorg/
   reply-all/
+  retro/
+  rfp/
   roadmap/
   self-review/
+  sorry-for-the-delay/
   standup/
   thursdayitus/
+  two-by-two/
+  waffle-index/
   watermelon/
   workshop/
 ```
@@ -937,6 +1050,10 @@ The tests use Node's built-in test runner and check that:
 - the synergy tax counts buzzwords (but not code or everyday coding words), keeps a per-session total and itemised ledger, can be turned off, and always exits quietly without blocking Claude;
 - the invoice adds up (lines, subtotal, VAT and total), gives the right rank and next promotion, finds the session's ledger (or the newest one when the session id isn't filled in), and bills nothing when there's no ledger;
 - the bingo builder makes the right number of cards, never repeats a card or a square, mixes in jargon, and escapes its HTML;
+- the Waffle Index scores plain English and technical docs (code, URLs, "pivot table") at zero, counts overlapping phrases once, offers a plain swap for every buzzword, and fails a build with `--max`;
+- the meeting-cost receipt adds up to the penny, annualises correctly, refuses unknown grades and currencies, and its rate table matches the skill's;
+- the two-by-two renderer explains every problem with a spec, escapes its SVG, keeps labels apart, and plots every item in both the SVG and the text version;
+- the examples in the `meeting-cost` and `two-by-two` skills are the scripts' real output;
 - every consultant builder turns its example spec into a valid .docx, .pptx or .xlsx, the example model has no formula errors, every example passes the skill's jargon check, and the builders typecheck.
 
 The consultant tests are skipped if `npm run setup` hasn't been run. `claude plugin validate .` runs Claude Code's own checks on the plugin. GitHub Actions runs both on every push and pull request.
